@@ -1,0 +1,305 @@
+/* ===== Variáveis de cor ===== */
+:root {
+    --bg: #0b0a12;
+    /* fundo bem escuro */
+    --card-bg: #fdfcff;
+    /* fundo do cartão central */
+    --text-dark: #2e2b3a;
+    /* texto escuro */
+    --text-muted: #7a758c;
+    /* texto secundário */
+    --pink: #ffb3d1;
+    /* brilho / detalhes rosa */
+    --lilac: #c9b6ff;
+    /* brilho / detalhes lilás */
+    --border: #d8d3e6;
+    /* cor da borda do cartão central */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    /* Remove a margem padrão do corpo */
+    min-height: 100vh;
+    /* Garante que o corpo ocupe pelo menos a altura da tela */
+    background: var(--bg);
+    /* Define a cor de fundo do corpo */
+    font-family: 'Quicksand', sans-serif;
+    /* Define a fonte padrão */
+    overflow-x: hidden;
+    /* Evita rolagem horizontal */
+    position: relative;
+    /* Permite posicionamento relativo para elementos filhos */
+}
+
+/* ===== Camada de fundo com os brilhinhos piscando ===== */
+#stars-layer {
+    position: fixed;
+    /* Fixa a camada na tela */
+    inset: 0;
+    /* Ocupa toda a tela */
+    pointer-events: none;
+    /* Permite interação com elementos abaixo */
+    z-index: 0;
+    /* Garante que fique atrás de outros elementos */
+}
+
+.bg-star {
+    position: absolute;
+    /* Permite posicionamento livre na tela */
+    color: var(--pink);
+    /* Define a cor do brilho */
+    font-size: 14px;
+    /* Define o tamanho do brilho */
+    opacity: 0.15;
+    /* Define a opacidade do brilho */
+    animation: twinkle 3s ease-in-out infinite;
+    /* Animação de piscar */
+    user-select: none;
+    /* Evita seleção do brilho */
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.1;
+        transform: scale(0.8);
+    }
+
+    /* Começa e termina com opacidade baixa e tamanho reduzido */
+    50% {
+        opacity: 0.9;
+        transform: scale(1.2);
+    }
+
+    /* No meio da animação, aumenta a opacidade e o tamanho */
+}
+
+/* ===== Cartão central ===== */
+.card {
+    position: relative;
+    /*Permite posicionamento relativo para elementos filhos */
+    z-index: 1;
+    /* Garante que fique acima da camada de fundo */
+    max-width: 560px;
+    /* Define a largura máxima do cartão */
+    margin: 60px auto;
+    /* Centraliza o cartão horizontalmente e adiciona margem superior */
+    background: var(--card-bg);
+    /* Define a cor de fundo do cartão */
+    border: 2px dashed var(--border);
+    /* Define a borda do cartão */
+    border-radius: 8px;
+    /* Arredonda os cantos do cartão */
+    padding: 40px 32px;
+    /* Adiciona espaçamento interno */
+    text-align: center;
+    /* Centraliza o texto dentro do cartão */
+    box-shadow: 0 0 40px rgba(255, 179, 209, 0.15);
+    /* Adiciona sombra ao cartão */
+}
+
+.avatar {
+    width: 140px;
+    /* Define a largura do avatar */
+    height: 140px;
+    /* Define a altura do avatar */
+    border-radius: 50%;
+    /* Torna o avatar circular */
+    object-fit: cover;
+    /* Garante que a imagem preencha o contêiner sem distorcer */
+    border: 3px solid var(--pink);
+    /* Adiciona uma borda rosa ao avatar */
+    margin-bottom: 20px;
+    /* Adiciona espaçamento abaixo do avatar */
+}
+
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    /* Define a fonte do título */
+    font-size: 20px;
+    /* Define o tamanho da fonte do título */
+    color: var(--text-dark);
+    /* Define a cor do texto do título */
+    letter-spacing: 1px;
+    /* Adiciona espaçamento entre as letras do título */
+    margin: 10px 0;
+    /* Adiciona espaçamento acima e abaixo do título */
+}
+
+.subtitle {
+    font-family: 'Press Start 2P', cursive;
+    /* Define a fonte do subtítulo */
+    font-size: 13px;
+    /* Define o tamanho da fonte do subtítulo */
+    color: var(--lilac);
+    /* Define a cor do texto do subtítulo */
+    margin-bottom: 20px;
+    /* Adiciona espaçamento abaixo do subtítulo */
+}
+
+.stats {
+    font-size: 14px;
+    /* Define o tamanho da fonte das estatísticas */
+    color: var(--text-muted);
+    /* Define a cor do texto das estatísticas */
+    line-height: 1.8;
+    /* Define a altura da linha das estatísticas */
+    margin-bottom: 20px;
+    /* Adiciona espaçamento abaixo das estatísticas */
+}
+
+.stats b {
+    color: var(--text-dark);
+}
+
+/* Define a cor do texto em negrito das estatísticas */
+
+.actions a {
+    display: inline-block;
+    /* Permite que os links sejam exibidos como blocos em linha */
+    margin: 4px 10px;
+    /* Adiciona espaçamento ao redor dos links */
+    font-size: 14px;
+    /* Define o tamanho da fonte dos links */
+    color: #6b8fd6;
+    /* Define a cor do texto dos links */
+    text-decoration: none;
+    /* Remove o sublinhado dos links */
+}
+
+.actions a:hover {
+    text-decoration: underline;
+}
+
+/* Adiciona sublinhado ao passar o mouse sobre os links */
+
+.socials {
+    display: flex;
+    /* Exibe os ícones de redes sociais em linha */
+    justify-content: center;
+    /* Centraliza os ícones de redes sociais */
+    gap: 16px;
+    /* Adiciona espaçamento entre os ícones de redes sociais */
+    flex-wrap: wrap;
+    /* Permite que os ícones de redes sociais quebrem para a próxima linha se necessário */
+    margin: 24px 0;
+    /* Adiciona espaçamento acima e abaixo dos ícones de redes sociais */
+}
+
+.socials a {
+    width: 42px;
+    /* Define a largura dos ícones de redes sociais */
+    height: 42px;
+    /* Define a altura dos ícones de redes sociais */
+    border-radius: 50%;
+    /* Torna os ícones de redes sociais circulares */
+    background: #3a3745;
+    display: flex;
+    /* Exibe os ícones de redes sociais como flex containers */
+    align-items: center;
+    /* Centraliza verticalmente os ícones de redes sociais */
+    justify-content: center;
+    /* Centraliza horizontalmente os ícones de redes sociais */
+    color: #fff;
+    /* Define a cor do ícone de rede social */
+    text-decoration: none;
+    /* Remove o sublinhado do ícone de rede social */
+    font-size: 18px;
+    /* Define o tamanho do ícone de rede social */
+    transition: transform 0.15s ease;
+    /* Adiciona uma transição suave ao transformar o ícone de rede social */
+}
+
+.socials a:hover {
+    transform: scale(1.15);
+    background: var(--pink);
+}
+
+/* Aumenta o tamanho do ícone de rede social e altera a cor de fundo ao passar o mouse */
+
+.links-grid {
+    display: grid;
+    /* Exibe os links em uma grade */
+    grid-template-columns: 1fr 1fr;
+    /* Define duas colunas de largura igual */
+    gap: 1px;
+    /* Adiciona espaçamento entre os links */
+    border: 2px dashed var(--border);
+    /* Adiciona uma borda ao redor da grade de links */
+    border-radius: 6px;
+    /* Arredonda os cantos da grade de links */
+    overflow: hidden;
+    /* Oculta qualquer conteúdo que ultrapasse os limites da grade de links */
+}
+
+.links-grid a {
+    background: var(--card-bg);
+    /* Define a cor de fundo dos links */
+    padding: 14px 10px;
+    /* Adiciona espaçamento interno aos links */
+    font-size: 13px;
+    /* Define o tamanho da fonte dos links */
+    color: var(--text-dark);
+    /* Define a cor do texto dos links */
+    text-decoration: none;
+    /* Remove o sublinhado dos links */
+    border: 1px solid var(--border);
+    /* Adiciona uma borda aos links */
+}
+
+.links-grid a:hover {
+    background: #fdeef6;
+    /* Altera a cor de fundo dos links ao passar o mouse */
+}
+
+footer {
+    text-align: center;
+    /* Centraliza o texto do rodapé */
+    color: var(--text-muted);
+    /* Define a cor do texto do rodapé */
+    font-size: 11px;
+    /* Define o tamanho da fonte do rodapé */
+    margin: 30px 0 10px;
+    /* Adiciona espaçamento acima e abaixo do rodapé */
+    position: relative;
+    /* Permite posicionamento relativo para elementos filhos */
+    z-index: 1;
+    /* Garante que o rodapé fique acima da camada de fundo */
+}
+
+/* ===== Brilho que segue o cursor ===== */
+.cursor-glow {
+    position: fixed;
+    /* Fixa o brilho na tela */
+    top: 0;
+    /* Define a posição superior do brilho */
+    left: 0;
+    /* Define a posição esquerda do brilho */
+    width: 8px;
+    /* Define a largura do brilho */
+    height: 8px;
+    /* Define a altura do brilho */
+    pointer-events: none;
+    /* Permite interação com elementos abaixo do brilho */
+    z-index: 999;
+    /* Garante que o brilho fique acima de todos os elementos */
+    color: var(--pink);
+    /* Define a cor do brilho */
+    font-size: 14px;
+    /* Define o tamanho do brilho */
+    transform: translate(-50%, -50%);
+    /* Centraliza o brilho em relação ao cursor */
+    animation: sparkle-fade 0.6s ease-out forwards;
+    /* Animação de desvanecimento do brilho */
+}
+
+@keyframes sparkle-fade {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(90deg); }
+}
