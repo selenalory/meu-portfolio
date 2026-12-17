@@ -7,7 +7,7 @@
     <title> Selena • Portfólio</title>
 
     <!-- Fontes: uma pixel/retro pro título, uma redondinha pro corpo -->
-    <link rel="preconnet" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&display=swap"
         rel="stylesheet">
@@ -21,34 +21,692 @@
     <!-- fundo com brilhinhos piscando, gerado por JS -->
     <div id="stars-layer"></div>
 
-    <div class="card">
-        <img class="avatar" src="img/perfil.jpeg" alt="Perfil">
+    <!-- Container único: todas as seções (janelas) ficam aqui dentro e herdam a mesma largura -->
+    <main class="container">
 
-        <h1>Selena Lory</h1>
-        <div class="subtitle">Software Engineering Student</div>
+        <!-- ===== APRESENTAÇÃO ===== -->
+        <section class="window hero" id="inicio" aria-label="Apresentação">
+            <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title" aria-hidden="true">perfil</span>
+            </div>
+            <div class="window__body hero__body">
+                <img class="avatar" src="img/perfil.jpeg" alt="Perfil">
 
-        <div class="stats">
-            <div>Level: <b>26</b> ✨</div>
-            <div>Classe: <b>Student • Developer</b></div>
-            <div>Localização: <b>Santa Catarina, Brasil</b></div>
-            <div>code · design · música</div>
+                <h1>Selena Lory</h1>
+                <div class="subtitle">Software Engineering Student</div>
+
+                <div class="stats">
+                    <div>Level: <b>26</b> ✨</div>
+                    <div>Classe: <b>Student • Developer</b></div>
+                    <div>code · design · música</div>
+                </div>
+
+                <div class="socials">
+
+                    <a href="https://github.com/selenalory" target="_blank" rel="noopener noreferrer" title="GitHub"
+                        aria-label="Meu perfil no GitHub">GH</a>
+
+                    <a href="https://www.linkedin.com/in/selenalory/" target="_blank" rel="noopener noreferrer"
+                        title="LinkedIn" aria-label="Meu perfil no LinkedIn">in</a>
+
+                    <a href="https://www.instagram.com/seltgyf/" target="_blank" rel="noopener noreferrer"
+                        title="Instagram" aria-label="Meu perfil no Instagram">IG</a>
+
+                    <a href="docs/curriculo.pdf" target="_blank" rel="noopener noreferrer" title="Visualizar currículo"
+                        aria-label="Visualizar currículo em PDF">CV</a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SOBRE MIM ===== -->
+        <section class="window" id="sobre" aria-labelledby="sobre-title">
+            <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title" aria-hidden="true">sobre_mim</span>
+            </div>
+            <div class="window__body">
+                <h2 class="window__heading" id="sobre-title">Sobre mim</h2>
+                <div class="about">
+                    <p>Estudante de Engenharia de Software na Católica de Santa Catarina, ingressando no 3º semestre, em
+                        busca
+                        da minha primeira oportunidade profissional em Desenvolvimento de Software.</p>
+                    <p>Estudo C, C++, C#, HTML, CSS e JavaScript, além de Programação Orientada a Objetos (POO),
+                        Estruturas de
+                        Dados, Redes de Computadores, SQL básico e Engenharia de Requisitos.</p>
+                    <p>Aplico esses conhecimentos em projetos acadêmicos e pessoais: sistemas de console em C#,
+                        algoritmos de
+                        ordenação, estruturas de dados, aplicações web interativas e modelagem de sistemas. Utilizo Git
+                        e GitHub
+                        para versionar meus projetos.</p>
+                    <p>Tenho interesse em desenvolvimento front-end e back-end, com foco na construção de aplicações
+                        funcionais,
+                        organização de código e boas práticas de Engenharia de Software.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section class="window" id="skills" aria-labelledby="skills-title">
+            <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title" aria-hidden="true">competências</span>
+            </div>
+            <div class="window__body">
+                <h2 class="window__heading" id="skills-title">Skills</h2>
+                <div class="skills">
+                    <div class="skills__group">
+                        <h3>Linguagens de programação</h3>
+                        <ul class="chips">
+                            <li class="chip">C</li>
+                            <li class="chip">C++</li>
+                            <li class="chip">C#</li>
+                            <li class="chip">JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3>Desenvolvimento Web</h3>
+                        <ul class="chips">
+                            <li class="chip">HTML5</li>
+                            <li class="chip">CSS3</li>
+                            <li class="chip">CSS Grid</li>
+                            <li class="chip">Manipulação do DOM</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3>Fundamentos de Programação</h3>
+                        <ul class="chips">
+                            <li class="chip">Lógica de Programação</li>
+                            <li class="chip">POO</li>
+                            <li class="chip">Estruturas de Dados</li>
+                            <li class="chip">Algoritmos de Ordenação</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3>Engenharia de Software</h3>
+                        <ul class="chips">
+                            <li class="chip">Engenharia de Requisitos</li>
+                            <li class="chip">Regras de Negócio</li>
+                            <li class="chip">Modelagem de Sistemas</li>
+                            <li class="chip">DER</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3>Banco de Dados</h3>
+                        <ul class="chips">
+                            <li class="chip">SQL básico</li>
+                            <li class="chip">Modelagem de Dados</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3>Redes e Sistemas Operacionais</h3>
+                        <ul class="chips">
+                            <li class="chip">Modelo OSI</li>
+                            <li class="chip">TCP/IP</li>
+                            <li class="chip">Endereçamento IP</li>
+                            <li class="chip">Sub-redes</li>
+                            <li class="chip">Linux</li>
+                        </ul>
+                    </div>
+                    <div class="skills__group">
+                        <h3>Ferramentas e Tecnologias</h3>
+                        <ul class="chips">
+                            <li class="chip">Git</li>
+                            <li class="chip">GitHub</li>
+                            <li class="chip">VS Code</li>
+                            <li class="chip">Visual Studio</li>
+                            <li class="chip">Cisco Packet Tracer</li>
+                            <li class="chip">Arduino</li>
+                            <li class="chip">DBeaver</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJETOS ===== -->
+        <section class="window" id="projetos" aria-labelledby="pj-title">
+
+            <!-- Ícone do GitHub definido uma única vez e reutilizado nos botões -->
+            <svg class="sprite" aria-hidden="true" focusable="false">
+                <symbol id="pj-github" viewBox="0 0 16 16">
+                    <path
+                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                </symbol>
+            </svg>
+
+            <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title" aria-hidden="true">projetos</span>
+            </div>
+
+            <div class="window__body">
+                <h2 class="window__heading" id="pj-title">Projetos em destaque</h2>
+
+                <!-- ===== Destaques ===== -->
+                <div class="pj-grid">
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <path class="l"
+                                    d="M160 58L100 82M160 58L220 82M100 118L70 142M100 118L130 142M220 118L190 142M220 118L250 142" />
+                                <g class="n">
+                                    <circle cx="160" cy="40" r="18" />
+                                    <circle cx="100" cy="100" r="18" />
+                                    <circle cx="220" cy="100" r="18" />
+                                    <circle cx="70" cy="160" r="18" />
+                                    <circle cx="130" cy="160" r="18" />
+                                    <circle cx="190" cy="160" r="18" />
+                                    <circle cx="250" cy="160" r="18" />
+                                </g>
+                                <g class="t"><text x="160" y="45">50</text><text x="100" y="105">30</text><text x="220"
+                                        y="105">70</text><text x="70" y="165">20</text><text x="130"
+                                        y="165">40</text><text x="190" y="165">60</text><text x="250" y="165">80</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Biblioteca Digital — ABB</h3>
+                            <p class="pj-desc">Sistema de biblioteca digital em C, utilizando árvores binárias de busca
+                                para organização e recuperação de registros.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>C</li>
+                                <li>ABB</li>
+                                <li>Estruturas de Dados</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Repositório em preparação</span></div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <path class="l" d="M24 172H296" />
+                                <g class="m">
+                                    <rect x="36" y="140" width="26" height="30" rx="3" />
+                                    <rect x="74" y="122" width="26" height="48" rx="3" />
+                                    <rect x="112" y="104" width="26" height="66" rx="3" />
+                                    <rect class="p" x="150" y="86" width="26" height="84" rx="3" />
+                                    <rect x="188" y="68" width="26" height="102" rx="3" />
+                                    <rect x="226" y="50" width="26" height="120" rx="3" />
+                                    <rect x="264" y="32" width="26" height="138" rx="3" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Ordenação de Registros Bancários</h3>
+                            <p class="pj-desc">Implementação do Insertion Sort com múltiplos critérios de ordenação e
+                                análise de desempenho em diferentes cenários.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>C</li>
+                                <li>Insertion Sort</li>
+                                <li>Algoritmos</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions">
+                            <a class="pj-btn" href="https://github.com/selenalory/insertion-sort-registros-bancarios"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Código-fonte de Ordenação de Registros Bancários no GitHub (abre em nova aba)">
+                                <svg class="pj-ico" aria-hidden="true">
+                                    <use href="#pj-github" />
+                                </svg>Código-fonte
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <path class="l" d="M80 96V114H240V96M160 114V130" />
+                                <g class="n">
+                                    <rect x="30" y="40" width="100" height="56" rx="6" />
+                                    <rect x="190" y="40" width="100" height="56" rx="6" />
+                                    <rect x="110" y="130" width="100" height="56" rx="6" />
+                                </g>
+                                <g class="t"><text x="80" y="62">Aluno</text><text x="240" y="62">Plano</text><text
+                                        x="160" y="152">Matrícula</text></g>
+                                <path class="l" d="M46 76H114M206 76H274M126 168H194" />
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">FitZone — Engenharia de Requisitos</h3>
+                            <p class="pj-desc">Análise e modelagem de um sistema fitness, incluindo levantamento de
+                                requisitos, regras de negócio e documentação técnica.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>Engenharia de Requisitos</li>
+                                <li>DER</li>
+                                <li>Modelagem</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Documentação em preparação</span></div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <rect class="n" x="30" y="28" width="260" height="144" rx="10" />
+                                <path class="l" d="M30 54H290" />
+                                <circle class="p" cx="48" cy="41" r="4" />
+                                <circle class="m" cx="62" cy="41" r="4" />
+                                <circle class="w" cx="76" cy="41" r="4" />
+                                <g class="c"><text x="46" y="82">class Livro { }</text><text x="46" y="104">class
+                                        Usuario { }</text><text x="46" y="126">Livro l = new Livro();</text><text x="46"
+                                        y="148">&gt;</text></g>
+                                <rect class="p" x="62" y="139" width="8" height="12" />
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Sistema de Biblioteca</h3>
+                            <p class="pj-desc">Aplicação de console em C# para representação de livros e usuários,
+                                utilizando classes, propriedades e métodos.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>C#</li>
+                                <li>.NET</li>
+                                <li>POO</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Repositório em preparação</span></div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <rect class="w" x="80" y="20" width="160" height="160" rx="10" />
+                                <text class="k" x="160" y="44" text-anchor="middle">Lista de compras</text>
+                                <rect class="l" x="94" y="54" width="94" height="20" rx="4" />
+                                <rect class="m" x="194" y="54" width="32" height="20" rx="4" />
+                                <path class="pw" d="M210 59V69M205 64H215" />
+                                <g class="l">
+                                    <rect x="94" y="88" width="12" height="12" rx="2" />
+                                    <rect x="94" y="112" width="12" height="12" rx="2" />
+                                    <rect x="94" y="136" width="12" height="12" rx="2" />
+                                </g>
+                                <g class="k"><text x="114" y="98">Café</text><text x="114" y="122">Leite</text><text
+                                        x="114" y="146">Pão</text></g>
+                                <path class="l" d="M94 104H226M94 128H226M94 152H226" />
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Lista de Compras Interativa</h3>
+                            <p class="pj-desc">Aplicação web para gerenciamento de itens de uma lista de compras,
+                                utilizando manipulação do DOM.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions">
+                            <a class="pj-btn" href="https://github.com/selenalory/lista_de-compras_interativa"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Código-fonte da Lista de Compras Interativa no GitHub (abre em nova aba)">
+                                <svg class="pj-ico" aria-hidden="true">
+                                    <use href="#pj-github" />
+                                </svg>Código-fonte
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- ===== Projetos complementares ===== -->
+                <div class="pj-grid" id="pj-more" hidden>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <path class="l" d="M80 34V58M74 52L80 60L86 52M144 118H166M159 112L166 118L159 124" />
+                                <g class="n">
+                                    <rect class="p" x="40" y="64" width="80" height="28" rx="4" />
+                                    <rect x="40" y="96" width="80" height="28" rx="4" />
+                                    <rect x="40" y="128" width="80" height="28" rx="4" />
+                                    <rect class="p" x="170" y="100" width="36" height="36" rx="4" />
+                                    <rect x="210" y="100" width="36" height="36" rx="4" />
+                                    <rect x="250" y="100" width="36" height="36" rx="4" />
+                                </g>
+                                <g class="t"><text x="80" y="184">Pilha</text><text x="228" y="170">Fila</text></g>
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Pilhas e Filas</h3>
+                            <p class="pj-desc">Implementação de estruturas estáticas e dinâmicas, com operações de
+                                inserção, remoção e gerenciamento de memória.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>C</li>
+                                <li>Ponteiros</li>
+                                <li>Estruturas de Dados</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Repositório em preparação</span></div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <path class="l"
+                                    d="M86 56H234M70 72V92M70 92H40V108M70 92H100V108M250 72V92M250 92H220V108M250 92H280V108" />
+                                <g class="n p">
+                                    <circle cx="70" cy="56" r="16" />
+                                    <circle cx="250" cy="56" r="16" />
+                                </g>
+                                <g class="n">
+                                    <rect x="25" y="108" width="30" height="22" rx="3" />
+                                    <rect x="85" y="108" width="30" height="22" rx="3" />
+                                    <rect x="205" y="108" width="30" height="22" rx="3" />
+                                    <rect x="265" y="108" width="30" height="22" rx="3" />
+                                </g>
+                                <circle class="m" cx="160" cy="56" r="4" />
+                                <g class="t"><text x="70" y="168">Joinville</text><text x="250" y="168">Jaraguá</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Infraestrutura de Redes</h3>
+                            <p class="pj-desc">Simulação de redes interligando Joinville e Jaraguá do Sul, com
+                                endereçamento IP, DHCP e roteamento RIP.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>Cisco Packet Tracer</li>
+                                <li>TCP/IP</li>
+                                <li>DHCP</li>
+                                <li>RIP</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Arquivos em preparação</span></div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <rect class="n" x="40" y="24" width="240" height="152" rx="10" />
+                                <path class="l" d="M40 50H280" />
+                                <circle class="p" cx="56" cy="37" r="4" />
+                                <circle class="m" cx="70" cy="37" r="4" />
+                                <circle class="w" cx="84" cy="37" r="4" />
+                                <rect class="d" x="100" y="31" width="150" height="12" rx="6" />
+                                <rect class="m" x="56" y="64" width="80" height="56" rx="6" />
+                                <rect class="lc" x="148" y="66" width="110" height="8" rx="4" />
+                                <g class="d">
+                                    <rect x="148" y="84" width="90" height="6" rx="3" />
+                                    <rect x="148" y="96" width="100" height="6" rx="3" />
+                                    <rect x="148" y="108" width="70" height="6" rx="3" />
+                                </g>
+                                <g class="l">
+                                    <rect x="56" y="134" width="56" height="30" rx="4" />
+                                    <rect x="124" y="134" width="56" height="30" rx="4" />
+                                    <rect x="192" y="134" width="56" height="30" rx="4" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Portfólio Profissional</h3>
+                            <p class="pj-desc">Portfólio web com identidade visual personalizada para apresentação de
+                                projetos, competências e trajetória acadêmica.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Git</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Repositório em preparação</span></div>
+                    </article>
+
+                    <article class="pj-card">
+                        <div class="pj-art" aria-hidden="true">
+                            <svg viewBox="0 0 320 200" focusable="false">
+                                <path class="l" d="M210 92H228M210 132C226 132 226 150 240 150" />
+                                <rect class="n" x="60" y="62" width="150" height="100" rx="8" />
+                                <rect class="w" x="38" y="92" width="30" height="36" rx="3" />
+                                <rect class="m" x="102" y="94" width="56" height="34" rx="4" />
+                                <g class="lc">
+                                    <rect x="76" y="52" width="8" height="10" />
+                                    <rect x="92" y="52" width="8" height="10" />
+                                    <rect x="108" y="52" width="8" height="10" />
+                                    <rect x="124" y="52" width="8" height="10" />
+                                    <rect x="140" y="52" width="8" height="10" />
+                                    <rect x="156" y="52" width="8" height="10" />
+                                </g>
+                                <rect class="w" x="228" y="66" width="76" height="44" rx="5" />
+                                <text class="k" x="266" y="93" text-anchor="middle">LCD</text>
+                                <circle class="p" cx="252" cy="150" r="13" />
+                            </svg>
+                        </div>
+                        <div class="pj-body">
+                            <h3 class="pj-name">Circuitos com Arduino</h3>
+                            <p class="pj-desc">Desenvolvimento de circuitos programáveis utilizando display LCD, botões
+                                e componentes eletrônicos.</p>
+                            <ul class="pj-tags" aria-label="Tecnologias">
+                                <li>Arduino</li>
+                                <li>Hardware</li>
+                                <li>Programação</li>
+                            </ul>
+                        </div>
+                        <div class="pj-actions"><span class="pj-status">Repositório em preparação</span></div>
+                    </article>
+
+                </div>
+
+                <button class="pj-toggle" id="pj-toggle" type="button" aria-expanded="false" aria-controls="pj-more">Ver
+                    mais projetos</button>
+            </div>
+        </section>
+
+        <!-- ===== CONTATO ===== -->
+        <section class="window" id="contato" aria-labelledby="ct-title">
+
+            <!-- Ícones definidos uma única vez (traço fino) e reutilizados com <use> -->
+            <svg class="sprite" aria-hidden="true" focusable="false">
+                <symbol id="ct-mail" viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                </symbol>
+                <symbol id="ct-pin" viewBox="0 0 24 24">
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                </symbol>
+                <symbol id="ct-send" viewBox="0 0 24 24">
+                    <path d="M22 2L11 13" />
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                </symbol>
+                <symbol id="ct-copy" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </symbol>
+            </svg>
+
+            <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title" aria-hidden="true">contato</span>
+            </div>
+
+            <div class="window__body ct-body">
+                <div class="ct-icon" aria-hidden="true"><svg class="ct-ico">
+                        <use href="#ct-mail" />
+                    </svg></div>
+
+                <h2 class="ct-title" id="ct-title">Vamos conversar?</h2>
+
+                <p class="ct-status"><span class="ct-dot" aria-hidden="true"></span>Disponível para oportunidades</p>
+
+                <p class="ct-desc">Aberta a oportunidades de estágio e posições de entrada em desenvolvimento de
+                    software e qualidade de software (QA).</p>
+
+                <p class="ct-loc"><svg class="ct-ico" aria-hidden="true">
+                        <use href="#ct-pin" />
+                    </svg>Joinville, Santa Catarina — Brasil</p>
+
+                <ul class="pj-tags ct-tags" aria-label="Modalidades de trabalho">
+                    <li>Remoto</li>
+                    <li>Híbrido</li>
+                    <li>Presencial</li>
+                </ul>
+
+                <hr class="ct-divider">
+
+                <p class="ct-email">selenalory.dev@gmail.com</p>
+
+                <div class="ct-actions">
+                    <a class="ct-btn ct-btn--primary"
+                        href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=selenalory.dev@gmail.com&amp;su=Contato%20pelo%20portf%C3%B3lio"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg class="ct-ico" aria-hidden="true">
+                            <use href="#ct-send" />
+                        </svg>Enviar e-mail
+                    </a>
+                    <button class="ct-btn ct-btn--ghost" id="copy-email" type="button">
+                        <svg class="ct-ico" aria-hidden="true">
+                            <use href="#ct-copy" />
+                        </svg>Copiar e-mail
+                    </button>
+                </div>
+
+                <p class="ct-feedback" id="copy-feedback" role="status"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">© 2026 Selena Lory • Todos os direitos reservados</footer>
+
+    <!-- ===== MINI PLAYER: componente independente, fixo no canto da tela (fica FORA do <main>) ===== -->
+    <aside class="window player" id="player" aria-label="Mini player de música">
+
+        <!-- Ícones definidos uma vez e reutilizados com <use> -->
+        <svg class="sprite" aria-hidden="true" focusable="false">
+            <symbol id="pl-play" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M8 5v14l11-7z" />
+            </symbol>
+            <symbol id="pl-pause" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            </symbol>
+            <symbol id="pl-prev" viewBox="0 0 24 24">
+                <path d="M6 5v14" />
+                <path fill="currentColor" d="M19 5v14L9 12z" />
+            </symbol>
+            <symbol id="pl-next" viewBox="0 0 24 24">
+                <path d="M18 5v14" />
+                <path fill="currentColor" d="M5 5v14l10-7z" />
+            </symbol>
+            <symbol id="pl-shuffle" viewBox="0 0 24 24">
+                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </symbol>
+            <symbol id="pl-repeat" viewBox="0 0 24 24">
+                <path d="M17 1l4 4-4 4" />
+                <path d="M3 11V9a4 4 0 014-4h14" />
+                <path d="M7 23l-4-4 4-4" />
+                <path d="M21 13v2a4 4 0 01-4 4H3" />
+            </symbol>
+            <symbol id="pl-volume" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z" />
+                <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" />
+            </symbol>
+            <symbol id="pl-mute" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z" />
+                <path d="M17 9l5 6M22 9l-5 6" />
+            </symbol>
+            <symbol id="pl-list" viewBox="0 0 24 24">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+            </symbol>
+            <symbol id="pl-chevron" viewBox="0 0 24 24">
+                <path d="M5 9l7 7 7-7" />
+            </symbol>
+        </svg>
+
+        <!-- Barra da janela (mesmo estilo das outras seções) -->
+        <div class="window__bar player__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title player__name">music_player.exe</span>
+            <button class="player__icon-btn player__mini-play" type="button" data-player="play"
+                aria-label="Reproduzir"><svg class="pl-ico" aria-hidden="true">
+                    <use href="#pl-play" />
+                </svg></button>
+            <button class="player__icon-btn" id="player-min" type="button" aria-label="Minimizar player"
+                aria-expanded="true" aria-controls="player-body"><svg class="pl-ico pl-ico--chevron" aria-hidden="true">
+                    <use href="#pl-chevron" />
+                </svg></button>
         </div>
 
-        <div class="actions">
-            <a href="mailto:selenalory.dev@gmail.com">📩 Fale comigo</a>
+        <div class="player__body" id="player-body">
+
+            <div class="player__top">
+                <div class="vinyl" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" focusable="false">
+                        <circle class="v-disc" cx="50" cy="50" r="48" />
+                        <circle class="v-groove" cx="50" cy="50" r="40" />
+                        <circle class="v-groove" cx="50" cy="50" r="33" />
+                        <circle class="v-groove" cx="50" cy="50" r="26" />
+                        <path class="v-shine" d="M20 28A38 38 0 0150 12" />
+                        <path class="v-shine" d="M80 72A38 38 0 0150 88" />
+                        <circle class="v-label" cx="50" cy="50" r="16" />
+                        <circle class="v-dot" cx="50" cy="41" r="2" />
+                        <circle class="v-hole" cx="50" cy="50" r="3" />
+                    </svg>
+                </div>
+                <div class="player__info">
+                    <p class="player__now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Now
+                        Playing</p>
+                    <p class="player__title" id="player-title">—</p>
+                    <p class="player__artist" id="player-artist"></p>
+                </div>
+            </div>
+
+            <div class="player__progress">
+                <span class="player__time" id="player-current">0:00</span>
+                <input class="player__range" id="player-seek" type="range" min="0" max="100" step="0.1" value="0"
+                    aria-label="Progresso da música">
+                <span class="player__time" id="player-duration">0:00</span>
+            </div>
+
+            <div class="player__controls">
+                <button class="player__icon-btn" id="player-shuffle" type="button" aria-label="Ordem aleatória"
+                    aria-pressed="false"><svg class="pl-ico" aria-hidden="true">
+                        <use href="#pl-shuffle" />
+                    </svg></button>
+                <button class="player__icon-btn" id="player-prev" type="button" aria-label="Música anterior"><svg
+                        class="pl-ico" aria-hidden="true">
+                        <use href="#pl-prev" />
+                    </svg></button>
+                <button class="player__icon-btn player__play" type="button" data-player="play"
+                    aria-label="Reproduzir"><svg class="pl-ico" aria-hidden="true">
+                        <use href="#pl-play" />
+                    </svg></button>
+                <button class="player__icon-btn" id="player-next" type="button" aria-label="Próxima música"><svg
+                        class="pl-ico" aria-hidden="true">
+                        <use href="#pl-next" />
+                    </svg></button>
+                <button class="player__icon-btn" id="player-repeat" type="button" data-repeat="off"
+                    aria-label="Repetição: desligada"><svg class="pl-ico" aria-hidden="true">
+                        <use href="#pl-repeat" />
+                    </svg></button>
+            </div>
+
+            <div class="player__volume">
+                <button class="player__icon-btn" id="player-mute" type="button" aria-label="Silenciar"><svg
+                        class="pl-ico" aria-hidden="true">
+                        <use href="#pl-volume" />
+                    </svg></button>
+                <input class="player__range" id="player-volume" type="range" min="0" max="1" step="0.01" value="0.2"
+                    aria-label="Volume">
+                <button class="player__icon-btn" id="player-list-btn" type="button" aria-label="Playlist"
+                    aria-expanded="false" aria-controls="player-playlist"><svg class="pl-ico" aria-hidden="true">
+                        <use href="#pl-list" />
+                    </svg></button>
+            </div>
+
+            <ol class="player__playlist" id="player-playlist" aria-label="Playlist" hidden></ol>
+
+            <p class="player__status" id="player-status" role="status"></p>
+            <p class="player__tagline">a little music while you explore my world.</p>
         </div>
 
-        <div class="socials">
-            <a href="https://github.com/selenalory" title="GitHub">GH</a>
-            <a href="https://www.linkedin.com/in/selenalory/" title="LinkedIn">in</a>
-            <a href="https://www.instagram.com/seltgyf/" title="Instagram">IG</a>
-        </div>
+        <!-- preload="none": nada é baixado até o visitante apertar play -->
+        <audio id="player-audio" preload="none"></audio>
+    </aside>
 
-    </div>
-
-    <footer>© 2026 Selena Lory • Todos os direitos reservados</footer>
-
-<!-- JS separado-->
-<script src="script.js"></script>
+    <!-- JS separado-->
+    <script src="script.js"></script>
 </body>
+
 </html>

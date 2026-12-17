@@ -1,305 +1,430 @@
-/* ===== Variáveis de cor ===== */
+/* ==========================================================
+   PORTFÓLIO — Selena Lory
+   1) Design tokens   2) Base   3) Janela (.window)
+   4) Apresentação, Sobre e Skills   5) Projetos   6) Contato
+   7) Rodapé, efeitos e responsividade
+   ========================================================== */
+
+/* ===== 1) Design tokens: mude aqui e o site inteiro acompanha ===== */
 :root {
+    /* Cores */
     --bg: #0b0a12;
-    /* fundo bem escuro */
-    --card-bg: #fdfcff;
-    /* fundo do cartão central */
-    --text-dark: #2e2b3a;
-    /* texto escuro */
-    --text-muted: #7a758c;
-    /* texto secundário */
-    --pink: #ffb3d1;
-    /* brilho / detalhes rosa */
-    --lilac: #c9b6ff;
-    /* brilho / detalhes lilás */
-    --border: #d8d3e6;
-    /* cor da borda do cartão central */
+    --card: #201E1B;
+    --card-2: #2C2926;
+    --border: #3A3532;
+    --lilac: #AD96CF;
+    --lilac-light: #CBB8E3;
+    --pink: #E8A5C8;
+    --green: #91B99C;
+    --text: #F0E4D5;
+    --muted: #BFB4A8;
+    --ink: #2e2b3a;       /* texto escuro sobre a barra pastel */
+    --star: #ffb3d1;      /* estrelas e brilho do cursor (identidade original) */
+    --bar-gradient: linear-gradient(90deg, #ffd9e8, #e6dcff);
+
+    /* Layout */
+    --container: 900px;
+    --gutter: 16px;
+    --section-gap: 32px;
+    --pad-body: 28px;
+    --pad-body-sm: 20px;
+
+    /* Forma e efeitos */
+    --radius: 8px;
+    --shadow-window: 0 0 40px rgba(232, 165, 200, 0.12);
+    --transition: 0.2s ease;
+
+    /* Tipografia */
+    --font-pixel: 'Press Start 2P', cursive;
+    --font-body: 'Quicksand', sans-serif;
 }
 
-* {
-    box-sizing: border-box;
-}
+/* ===== 2) Base ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
-    /* Remove a margem padrão do corpo */
     min-height: 100vh;
-    /* Garante que o corpo ocupe pelo menos a altura da tela */
     background: var(--bg);
-    /* Define a cor de fundo do corpo */
-    font-family: 'Quicksand', sans-serif;
-    /* Define a fonte padrão */
+    color: var(--text);
+    font-family: var(--font-body);
     overflow-x: hidden;
-    /* Evita rolagem horizontal */
     position: relative;
-    /* Permite posicionamento relativo para elementos filhos */
 }
 
-/* ===== Camada de fundo com os brilhinhos piscando ===== */
-#stars-layer {
-    position: fixed;
-    /* Fixa a camada na tela */
-    inset: 0;
-    /* Ocupa toda a tela */
-    pointer-events: none;
-    /* Permite interação com elementos abaixo */
-    z-index: 0;
-    /* Garante que fique atrás de outros elementos */
-}
+h1, h2, h3 { margin: 0; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--lilac-light); outline-offset: 3px; }
+.sprite { position: absolute; width: 0; height: 0; }
 
-.bg-star {
-    position: absolute;
-    /* Permite posicionamento livre na tela */
-    color: var(--pink);
-    /* Define a cor do brilho */
-    font-size: 14px;
-    /* Define o tamanho do brilho */
-    opacity: 0.15;
-    /* Define a opacidade do brilho */
-    animation: twinkle 3s ease-in-out infinite;
-    /* Animação de piscar */
-    user-select: none;
-    /* Evita seleção do brilho */
-}
-
-@keyframes twinkle {
-
-    0%,
-    100% {
-        opacity: 0.1;
-        transform: scale(0.8);
-    }
-
-    /* Começa e termina com opacidade baixa e tamanho reduzido */
-    50% {
-        opacity: 0.9;
-        transform: scale(1.2);
-    }
-
-    /* No meio da animação, aumenta a opacidade e o tamanho */
-}
-
-/* ===== Cartão central ===== */
-.card {
+/* Container compartilhado: todas as seções têm a mesma largura externa */
+.container {
     position: relative;
-    /*Permite posicionamento relativo para elementos filhos */
     z-index: 1;
-    /* Garante que fique acima da camada de fundo */
-    max-width: 560px;
-    /* Define a largura máxima do cartão */
-    margin: 60px auto;
-    /* Centraliza o cartão horizontalmente e adiciona margem superior */
-    background: var(--card-bg);
-    /* Define a cor de fundo do cartão */
-    border: 2px dashed var(--border);
-    /* Define a borda do cartão */
-    border-radius: 8px;
-    /* Arredonda os cantos do cartão */
-    padding: 40px 32px;
-    /* Adiciona espaçamento interno */
-    text-align: center;
-    /* Centraliza o texto dentro do cartão */
-    box-shadow: 0 0 40px rgba(255, 179, 209, 0.15);
-    /* Adiciona sombra ao cartão */
-}
-
-.avatar {
-    width: 140px;
-    /* Define a largura do avatar */
-    height: 140px;
-    /* Define a altura do avatar */
-    border-radius: 50%;
-    /* Torna o avatar circular */
-    object-fit: cover;
-    /* Garante que a imagem preencha o contêiner sem distorcer */
-    border: 3px solid var(--pink);
-    /* Adiciona uma borda rosa ao avatar */
-    margin-bottom: 20px;
-    /* Adiciona espaçamento abaixo do avatar */
-}
-
-h1 {
-    font-family: 'Press Start 2P', cursive;
-    /* Define a fonte do título */
-    font-size: 20px;
-    /* Define o tamanho da fonte do título */
-    color: var(--text-dark);
-    /* Define a cor do texto do título */
-    letter-spacing: 1px;
-    /* Adiciona espaçamento entre as letras do título */
-    margin: 10px 0;
-    /* Adiciona espaçamento acima e abaixo do título */
-}
-
-.subtitle {
-    font-family: 'Press Start 2P', cursive;
-    /* Define a fonte do subtítulo */
-    font-size: 13px;
-    /* Define o tamanho da fonte do subtítulo */
-    color: var(--lilac);
-    /* Define a cor do texto do subtítulo */
-    margin-bottom: 20px;
-    /* Adiciona espaçamento abaixo do subtítulo */
-}
-
-.stats {
-    font-size: 14px;
-    /* Define o tamanho da fonte das estatísticas */
-    color: var(--text-muted);
-    /* Define a cor do texto das estatísticas */
-    line-height: 1.8;
-    /* Define a altura da linha das estatísticas */
-    margin-bottom: 20px;
-    /* Adiciona espaçamento abaixo das estatísticas */
-}
-
-.stats b {
-    color: var(--text-dark);
-}
-
-/* Define a cor do texto em negrito das estatísticas */
-
-.actions a {
-    display: inline-block;
-    /* Permite que os links sejam exibidos como blocos em linha */
-    margin: 4px 10px;
-    /* Adiciona espaçamento ao redor dos links */
-    font-size: 14px;
-    /* Define o tamanho da fonte dos links */
-    color: #6b8fd6;
-    /* Define a cor do texto dos links */
-    text-decoration: none;
-    /* Remove o sublinhado dos links */
-}
-
-.actions a:hover {
-    text-decoration: underline;
-}
-
-/* Adiciona sublinhado ao passar o mouse sobre os links */
-
-.socials {
     display: flex;
-    /* Exibe os ícones de redes sociais em linha */
-    justify-content: center;
-    /* Centraliza os ícones de redes sociais */
-    gap: 16px;
-    /* Adiciona espaçamento entre os ícones de redes sociais */
-    flex-wrap: wrap;
-    /* Permite que os ícones de redes sociais quebrem para a próxima linha se necessário */
-    margin: 24px 0;
-    /* Adiciona espaçamento acima e abaixo dos ícones de redes sociais */
+    flex-direction: column;
+    gap: var(--section-gap);
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 40px var(--gutter) 0;
 }
+
+/* ===== 3) Janela: caixa + barra decorativa usadas em TODAS as seções ===== */
+.window {
+    background: var(--card);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-window);
+    overflow: hidden;
+}
+
+.window__bar { display: flex; align-items: center; gap: 12px; padding: 11px 16px; background: var(--bar-gradient); border-bottom: 2px dashed var(--border); }
+.window__dots { display: flex; gap: 6px; }
+.window__dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+.window__dots i:first-child { background: var(--pink); }
+.window__dots i:nth-child(2) { background: var(--lilac); }
+.window__title { font-family: var(--font-pixel); font-size: 11px; color: var(--ink); }
+
+.window__body { padding: var(--pad-body); }
+.window__heading { font-size: 20px; font-weight: 700; color: var(--text); text-align: center; margin-bottom: 22px; }
+
+/* ===== 4) Apresentação ===== */
+.hero__body { text-align: center; padding: 36px var(--pad-body) 32px; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid var(--pink); margin-bottom: 20px; }
+h1 { font-family: var(--font-pixel); font-size: 20px; color: var(--text); letter-spacing: 1px; margin: 10px 0; }
+.subtitle { font-family: var(--font-pixel); font-size: 13px; color: var(--lilac); margin-bottom: 20px; }
+.stats { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+.stats b { color: var(--text); }
+
+.actions a { display: inline-block; margin: 4px 10px; font-size: 14px; font-weight: 600; color: var(--lilac-light); text-decoration: none; }
+.actions a:hover { text-decoration: underline; }
+
+.socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 
 .socials a {
-    width: 42px;
-    /* Define a largura dos ícones de redes sociais */
-    height: 42px;
-    /* Define a altura dos ícones de redes sociais */
-    border-radius: 50%;
-    /* Torna os ícones de redes sociais circulares */
-    background: #3a3745;
+    display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--card-2); border: 1px solid var(--border);
+    color: var(--text); text-decoration: none; font-size: 16px;
+    transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.socials a:hover { transform: scale(1.12); background: var(--pink); border-color: var(--pink); color: var(--card); }
+
+/* Sobre mim: título centralizado, parágrafos à esquerda em largura de leitura confortável */
+.about { max-width: 68ch; margin: 0 auto; }
+.about p { margin: 0 0 16px; font-size: 15px; line-height: 1.8; color: var(--muted); text-align: left; }
+.about p:last-child { margin-bottom: 0; }
+
+/* Skills: 2 colunas no computador, 1 no celular */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; }
+.skills__group:last-child:nth-child(odd) { grid-column: 1 / -1; }  /* categoria sozinha ocupa a linha toda */
+.skills__group h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.skills__group h3::before { content: '✦'; color: var(--pink); margin-right: 8px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chip { font-size: 12.5px; font-weight: 600; color: var(--lilac-light); background: var(--card-2); border: 1px solid rgba(173, 150, 207, 0.35); border-radius: 999px; padding: 5px 12px; }
+
+/* ===== 5) Componente: Projetos ===== */
+/* Grade: 2 colunas no computador, 1 no celular */
+.pj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.pj-grid + .pj-grid { margin-top: 20px; }
+.pj-grid[hidden] { display: none; }  /* display:grid sobrescreveria o atributo hidden */
+
+/* Card */
+.pj-card {
     display: flex;
-    /* Exibe os ícones de redes sociais como flex containers */
-    align-items: center;
-    /* Centraliza verticalmente os ícones de redes sociais */
-    justify-content: center;
-    /* Centraliza horizontalmente os ícones de redes sociais */
-    color: #fff;
-    /* Define a cor do ícone de rede social */
-    text-decoration: none;
-    /* Remove o sublinhado do ícone de rede social */
-    font-size: 18px;
-    /* Define o tamanho do ícone de rede social */
-    transition: transform 0.15s ease;
-    /* Adiciona uma transição suave ao transformar o ícone de rede social */
-}
-
-.socials a:hover {
-    transform: scale(1.15);
-    background: var(--pink);
-}
-
-/* Aumenta o tamanho do ícone de rede social e altera a cor de fundo ao passar o mouse */
-
-.links-grid {
-    display: grid;
-    /* Exibe os links em uma grade */
-    grid-template-columns: 1fr 1fr;
-    /* Define duas colunas de largura igual */
-    gap: 1px;
-    /* Adiciona espaçamento entre os links */
-    border: 2px dashed var(--border);
-    /* Adiciona uma borda ao redor da grade de links */
-    border-radius: 6px;
-    /* Arredonda os cantos da grade de links */
-    overflow: hidden;
-    /* Oculta qualquer conteúdo que ultrapasse os limites da grade de links */
-}
-
-.links-grid a {
-    background: var(--card-bg);
-    /* Define a cor de fundo dos links */
-    padding: 14px 10px;
-    /* Adiciona espaçamento interno aos links */
-    font-size: 13px;
-    /* Define o tamanho da fonte dos links */
-    color: var(--text-dark);
-    /* Define a cor do texto dos links */
-    text-decoration: none;
-    /* Remove o sublinhado dos links */
+    flex-direction: column;
+    background: var(--card);
     border: 1px solid var(--border);
-    /* Adiciona uma borda aos links */
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.links-grid a:hover {
-    background: #fdeef6;
-    /* Altera a cor de fundo dos links ao passar o mouse */
+.pj-card:hover,
+.pj-card:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--lilac);
+    box-shadow: 0 8px 24px rgba(173, 150, 207, 0.15);
 }
 
-footer {
-    text-align: center;
-    /* Centraliza o texto do rodapé */
-    color: var(--text-muted);
-    /* Define a cor do texto do rodapé */
-    font-size: 11px;
-    /* Define o tamanho da fonte do rodapé */
-    margin: 30px 0 10px;
-    /* Adiciona espaçamento acima e abaixo do rodapé */
-    position: relative;
-    /* Permite posicionamento relativo para elementos filhos */
-    z-index: 1;
-    /* Garante que o rodapé fique acima da camada de fundo */
+.pj-art { margin: 14px 14px 0; aspect-ratio: 16 / 10; background: var(--card-2); border-radius: 10px; }
+.pj-art svg { display: block; width: 100%; height: 100%; }
+
+/* Corpo cresce e empurra as tags para baixo: os botões ficam alinhados entre cards */
+.pj-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 18px 0; }
+.pj-name { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); margin: 0; }
+.pj-desc { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+.pj-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 0; padding: 4px 0 0; }
+.pj-tags li { font-size: 12px; font-weight: 600; color: var(--lilac-light); background: var(--card-2); border-radius: 8px; padding: 4px 10px; }
+
+.pj-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 18px; }
+
+.pj-btn,
+.pj-status {
+    flex: 1 1 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
 }
 
-/* ===== Brilho que segue o cursor ===== */
-.cursor-glow {
-    position: fixed;
-    /* Fixa o brilho na tela */
-    top: 0;
-    /* Define a posição superior do brilho */
-    left: 0;
-    /* Define a posição esquerda do brilho */
-    width: 8px;
-    /* Define a largura do brilho */
-    height: 8px;
-    /* Define a altura do brilho */
-    pointer-events: none;
-    /* Permite interação com elementos abaixo do brilho */
-    z-index: 999;
-    /* Garante que o brilho fique acima de todos os elementos */
-    color: var(--pink);
-    /* Define a cor do brilho */
-    font-size: 14px;
-    /* Define o tamanho do brilho */
-    transform: translate(-50%, -50%);
-    /* Centraliza o brilho em relação ao cursor */
-    animation: sparkle-fade 0.6s ease-out forwards;
-    /* Animação de desvanecimento do brilho */
+.pj-btn { background: var(--card-2); color: var(--text); border: 1px solid transparent; transition: border-color var(--transition), background var(--transition); }
+.pj-btn:hover { border-color: var(--lilac); background: #352f3d; }
+.pj-ico { width: 16px; height: 16px; fill: currentColor; }
+
+.pj-status { color: var(--muted); font-size: 13px; font-weight: 500; border: 1px dashed var(--border); }
+
+.pj-toggle {
+    display: block; width: 100%; margin-top: 20px; padding: 14px;
+    font: inherit; font-size: 14px; font-weight: 600;
+    color: var(--muted); background: transparent;
+    border: 1px solid var(--border); border-radius: 10px;
+    cursor: pointer; transition: border-color var(--transition), color var(--transition);
 }
+
+.pj-toggle:hover { border-color: var(--lilac); color: var(--text); }
+.pj-btn:focus-visible, .pj-toggle:focus-visible { outline: 3px solid var(--lilac-light); outline-offset: 2px; }
+
+/* Ilustrações SVG: as cores vêm daqui, não de atributos nos desenhos */
+.pj-art .l { fill: none; stroke: var(--lilac); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pj-art .n { fill: #4B3A66; stroke: var(--lilac); stroke-width: 2; }
+.pj-art .m { fill: var(--lilac); }
+.pj-art .lc { fill: var(--lilac-light); }
+.pj-art .d { fill: #6A5A85; }
+.pj-art .p { fill: var(--pink); }
+.pj-art .w { fill: #F8F5FF; }
+.pj-art .pw { fill: none; stroke: #F8F5FF; stroke-width: 2; stroke-linecap: round; }
+.pj-art .t { fill: var(--text); font: 600 14px 'Quicksand', sans-serif; text-anchor: middle; }
+.pj-art .k { fill: #4B3A66; font: 700 12px 'Quicksand', sans-serif; }
+.pj-art .c { fill: var(--lilac-light); font: 12px monospace; }
+
+@media (max-width: 700px) {
+    .pj-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pj-card, .pj-btn, .pj-toggle { transition: none; }
+    .pj-card:hover, .pj-card:focus-within { transform: none; }
+}
+
+/* Se a última linha da grade tiver um card sozinho, ele ocupa a linha toda (sem buraco) */
+@media (min-width: 701px) {
+    .pj-grid > .pj-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        grid-template-rows: 1fr auto;
+    }
+
+    .pj-grid > .pj-card:last-child:nth-child(odd) .pj-art {
+        grid-row: 1 / 3;
+        align-self: center;
+        margin: 14px;
+    }
+}
+
+/* ===== 6) Componente: Contato ===== */
+.ct-body { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 36px 28px 32px; }
+
+.ct-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ct-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--card-2); border: 1px solid var(--lilac); color: var(--lilac-light); box-shadow: 0 0 0 6px rgba(173, 150, 207, 0.12); }
+.ct-icon .ct-ico { width: 28px; height: 28px; }
+
+.ct-title { font-size: 26px; font-weight: 700; color: var(--text); margin: 18px 0 10px; }
+
+.ct-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--green); background: rgba(145, 185, 156, 0.1); border: 1px solid rgba(145, 185, 156, 0.3); border-radius: 999px; padding: 5px 12px; margin: 0 0 16px; }
+.ct-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+.ct-desc { max-width: 46ch; font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0 0 16px; }
+
+.ct-loc { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+.ct-loc .ct-ico { width: 16px; height: 16px; color: var(--lilac); }
+
+/* As tags reaproveitam .pj-tags; aqui só centralizamos */
+.ct-tags { justify-content: center; margin: 0; padding: 0; }
+
+.ct-divider { width: 100%; border: 0; border-top: 1px solid var(--border); margin: 26px 0 22px; }
+
+.ct-email { font-size: 18px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; margin: 0 0 18px; }
+
+.ct-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+
+.ct-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 22px;
+    font: inherit; font-size: 14px; font-weight: 700;
+    border-radius: 12px; text-decoration: none; cursor: pointer;
+    transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.ct-btn:hover { transform: translateY(-2px); }
+.ct-btn:focus-visible { outline: 3px solid var(--lilac-light); outline-offset: 3px; }
+
+.ct-btn--primary { background: var(--lilac); color: var(--card); border: 1px solid var(--lilac); }
+.ct-btn--primary:hover { background: var(--lilac-light); box-shadow: 0 6px 18px rgba(173, 150, 207, 0.25); }
+
+.ct-btn--ghost { background: var(--card); color: var(--lilac-light); border: 1px solid var(--lilac); }
+.ct-btn--ghost:hover { background: var(--card-2); border-color: var(--lilac-light); }
+
+.ct-feedback { min-height: 1.5em; margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--green); }
+
+@media (max-width: 480px) {
+    .ct-body { padding: 28px 18px 24px; }
+    .ct-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ct-btn { transition: none; }
+    .ct-btn:hover { transform: none; }
+}
+
+/* ===== 7) Rodapé, efeitos e responsividade ===== */
+.site-footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 12px; padding: var(--section-gap) var(--gutter) 24px; }
+
+/* Fundo com brilhinhos piscando */
+#stars-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+.bg-star { position: absolute; color: var(--star); font-size: 14px; opacity: 0.15; animation: twinkle 3s ease-in-out infinite; user-select: none; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+/* Brilho que segue o cursor */
+.cursor-glow { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; color: var(--star); font-size: 14px; transform: translate(-50%, -50%); animation: sparkle-fade 0.6s ease-out forwards; }
 
 @keyframes sparkle-fade {
     0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
-
     100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(90deg); }
+}
+
+@media (max-width: 700px) {
+    .window__body { padding: var(--pad-body-sm); }
+    .hero__body { padding: 28px var(--pad-body-sm) 26px; }
+    .skills { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bg-star { animation: none; opacity: 0.4; }
+    .cursor-glow { display: none; }
+    .socials a { transition: none; }
+    .socials a:hover { transform: none; }
+}
+
+/* ===== 8) Componente: Mini player ===== */
+/* Reaproveita .window e .window__bar; usa os tokens de :root */
+
+.player { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 320px; max-width: calc(100vw - 24px); }
+.player__bar { gap: 8px; }
+.player__name { flex: 1; min-width: 0; font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pl-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--transition); }
+.player.is-min .pl-ico--chevron { transform: rotate(180deg); }
+
+/* Botão base (dentro do corpo escuro) */
+.player__icon-btn {
+    position: relative;
+    display: inline-grid; place-items: center;
+    width: 36px; height: 36px; padding: 0;
+    color: var(--lilac-light); background: transparent;
+    border: 1px solid var(--border); border-radius: 10px;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.player__icon-btn:hover { background: var(--card-2); border-color: var(--lilac); }
+.player__icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.player__icon-btn[aria-pressed="true"],
+.player__icon-btn[data-repeat="all"],
+.player__icon-btn[data-repeat="one"] { color: var(--pink); border-color: var(--pink); }
+.player__icon-btn[data-repeat="one"]::after { content: '1'; position: absolute; right: 3px; bottom: 1px; font-size: 9px; font-weight: 700; }
+
+/* Variante pastel, dentro da barra superior */
+.player__bar .player__icon-btn { width: 28px; height: 28px; color: var(--ink); background: rgba(255, 255, 255, 0.55); border-color: var(--ink); border-radius: 8px; }
+.player__bar .player__icon-btn:hover { background: #fff; }
+.player__mini-play { display: none; }
+.player.is-min .player__mini-play { display: inline-grid; }
+.player.is-min .player__body { display: none; }
+
+.player__body { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+
+/* Disco de vinil */
+.player__top { display: flex; align-items: center; gap: 14px; }
+.vinyl { flex: none; width: 76px; height: 76px; filter: drop-shadow(0 0 10px rgba(232, 165, 200, 0.25)); }
+.vinyl svg { display: block; width: 100%; height: 100%; animation: vinyl-spin 6s linear infinite; animation-play-state: paused; }
+.player.is-playing .vinyl svg { animation-play-state: running; }
+.v-disc { fill: #15130f; stroke: var(--border); stroke-width: 2; }
+.v-groove { fill: none; stroke: var(--card-2); stroke-width: 1; }
+.v-shine { fill: none; stroke: var(--lilac-light); stroke-width: 2; stroke-linecap: round; opacity: 0.35; }
+.v-label { fill: var(--pink); }
+.v-dot, .v-hole { fill: var(--card); }
+@keyframes vinyl-spin { to { transform: rotate(360deg); } }
+
+/* Informações da faixa */
+.player__info { flex: 1; min-width: 0; }
+.player__now { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-family: var(--font-pixel); font-size: 8px; color: var(--lilac); }
+.player__title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player__artist { margin: 2px 0 0; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Equalizador decorativo: só anima quando está tocando */
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.eq i { width: 3px; height: 100%; background: var(--pink); border-radius: 1px; transform-origin: bottom; transform: scaleY(0.3); animation: eq-bounce 0.9s ease-in-out infinite; animation-play-state: paused; }
+.eq i:nth-child(2) { animation-delay: -0.3s; }
+.eq i:nth-child(3) { animation-delay: -0.6s; }
+.eq i:nth-child(4) { animation-delay: -0.15s; }
+.player.is-playing .eq i { animation-play-state: running; }
+@keyframes eq-bounce { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+/* Progresso e volume */
+.player__progress, .player__volume { display: flex; align-items: center; gap: 8px; }
+.player__volume { gap: 10px; }
+.player__time { min-width: 32px; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; color: var(--muted); }
+
+.player__range { flex: 1; min-width: 0; height: 18px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.player__range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--lilac) var(--fill, 0%), var(--card-2) var(--fill, 0%)); }
+.player__range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 50%; background: var(--pink); border: 2px solid var(--card); }
+.player__range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--card-2); }
+.player__range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--lilac); }
+.player__range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--pink); border: 2px solid var(--card); }
+.player__range:focus-visible { outline: 3px solid var(--lilac-light); outline-offset: 3px; border-radius: 6px; }
+.player__range:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Botões de reprodução */
+.player__controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.player__play { width: 46px; height: 46px; border-radius: 50%; color: var(--card); background: var(--lilac); border-color: var(--lilac); }
+.player__play:hover { background: var(--lilac-light); border-color: var(--lilac-light); }
+.player__controls .pl-ico { width: 20px; height: 20px; }
+
+/* Playlist */
+.player__playlist { max-height: 150px; margin: 0; padding: 0; list-style: none; overflow-y: auto; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; }
+.player__track { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 8px 12px; font: inherit; text-align: left; color: var(--muted); background: transparent; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.player__track:hover { background: var(--card); }
+.player__track strong { font-size: 13px; color: var(--text); }
+.player__track small { font-size: 11px; }
+.player__track[aria-current="true"] strong { color: var(--pink); }
+.player__track.is-error { opacity: 0.5; }
+
+.player__status { margin: 0; font-size: 12px; color: var(--pink); }
+.player__status:empty { display: none; }
+.player__tagline { margin: 0; font-size: 11px; font-style: italic; text-align: center; color: var(--muted); }
+
+/* Evita que o player cubra o rodapé no fim da página */
+body:has(.player) .site-footer { padding-bottom: 72px; }
+
+@media (max-width: 600px) {
+    .player { right: 12px; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vinyl svg, .eq i { animation: none; }
+    .eq i { transform: scaleY(0.6); }
+    .player__icon-btn, .pl-ico { transition: none; }
 }
